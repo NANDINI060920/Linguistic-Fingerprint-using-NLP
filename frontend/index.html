@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linguistic Fingerprinting — Authorship Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark">◈</span>
+      <div class="brand-text">
+        <span class="brand-title">Linguistic Fingerprinting</span>
+        <span class="brand-sub">Authorship Attribution Lab · NLP Mini Project</span>
+      </div>
+    </div>
+    <div class="case-tag" id="apiStatus">
+      <span class="dot" id="statusDot"></span>
+      <span id="statusText">checking backend…</span>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- INTAKE PANEL -->
+  <section class="panel intake-panel">
+    <div class="panel-label">EVIDENCE INTAKE — SPECIMEN TEXT</div>
+    <p class="panel-desc">
+      Every writer leaves a trace — sentence rhythm, punctuation habit, favorite
+      little words nobody notices. Paste a passage of at least ~20 words below
+      and the lab will compare its stylistic ridges against four known writing profiles.
+    </p>
+
+    <textarea id="textInput" class="evidence-textarea"
+      placeholder="Paste or type a passage here (a paragraph or two works best)…"></textarea>
+
+    <div class="intake-footer">
+      <span id="wordCount" class="word-count">0 words</span>
+      <div class="intake-actions">
+        <button id="sampleBtn" class="btn btn-ghost" type="button">Load a sample</button>
+        <button id="analyzeBtn" class="btn btn-primary" type="button">Analyze specimen</button>
+      </div>
+    </div>
+
+    <div id="errorBox" class="error-box hidden"></div>
+  </section>
+
+  <!-- RESULT PANEL -->
+  <section class="panel result-panel" id="resultPanel">
+    <div class="panel-label">CASE FILE — RESULT</div>
+
+    <div id="emptyState" class="empty-state">
+      <div class="empty-glyph">◈</div>
+      <p>No specimen analyzed yet.<br>Submit text on the left to open a case file.</p>
+    </div>
+
+    <div id="resultContent" class="result-content hidden">
+      <div class="verdict">
+        <span class="verdict-label">MOST LIKELY AUTHOR PROFILE</span>
+        <h2 id="verdictName" class="verdict-name">—</h2>
+        <div class="verdict-confidence">
+          <div class="confidence-bar-track">
+            <div id="confidenceBar" class="confidence-bar-fill"></div>
+          </div>
+          <span id="confidenceValue" class="confidence-value">0%</span>
+        </div>
+      </div>
+
+      <div class="score-list" id="scoreList"></div>
+    </div>
+  </section>
+
+  <!-- FINGERPRINT PANEL -->
+  <section class="panel fingerprint-panel">
+    <div class="panel-label">STYLE FINGERPRINT</div>
+    <p class="panel-desc-small">
+      Each ring is a stylometric trait. Distance from the centerline shows how far
+      this specimen sits from the average across all known profiles.
+    </p>
+    <div class="fingerprint-stage">
+      <svg id="fingerprintSvg" viewBox="0 0 400 400" class="fingerprint-svg"></svg>
+      <div id="fingerprintPlaceholder" class="fingerprint-placeholder">awaiting specimen</div>
+    </div>
+    <div class="feature-legend" id="featureLegend"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>NLP mini project · stylometric feature extraction (TF-IDF char n-grams + hand-crafted style features) → logistic regression classifier · trained on a small, original 4-profile demo dataset · Flask API + vanilla JS frontend</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
